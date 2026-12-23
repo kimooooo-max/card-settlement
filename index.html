@@ -541,5 +541,124 @@ $('shareBtn').onclick=share;$('closeModal').onclick=()=>$('modalBack').classList
 load();initFixedCollapse();function parseInstallmentCaptureText(raw){const text=String(raw||'').replace(/\r/g,''),rows=[];const re=new RegExp('(20\\d{2}[.\\/-]\\d{1,2}[.\\/-]\\d{1,2}|\\d{2}[.\\/-]\\d{1,2}[.\\/-]\\d{1,2})[\\s\\S]{0,120}?[\\(\\[]?\\s*(\\d+)\\s*[/／|\\-]\\s*(\\d+)\\s*[\\)\\]]?','g');const hits=[...text.matchAll(re)];for(let i=0;i<hits.length;i++){const h=hits[i],start=h.index,end=i+1<hits.length?hits[i+1].index:text.length,block=text.slice(start,end),before=text.slice(Math.max(0,start-140),start),prev=before.split(/\n+/).map(x=>x.trim()).filter(Boolean).pop()||'',money=[...block.matchAll(/[\d,]+\s*원/g)].map(x=>Number(x[0].replace(/[원,\s]/g,'')));if(!money.length)continue;let merchant=prev.replace(/[|｜]/g,' ').replace(/(?:KB국민카드|최신순|고액순|할부|잔여|잔여금액|원)/g,' ').replace(/\s+/g,' ').trim();if(!merchant||/^\d/.test(merchant))merchant='할부 거래 '+(rows.length+1);rows.push({merchant,date:parseCaptureDate(h[1]),remaining:Math.max(0,Number(h[3])-Number(h[2])),currentAmount:money[0],remainingAmount:money[money.length-1]})}return rows}function renderInstallmentCapturePreview(){const b=document.getElementById('installmentCapturePreview');if(!b)return;b.innerHTML=installmentCaptureRows.length?'<table class="table"><thead><tr><th>일자/사용처</th><th>잔여</th><th>금액</th></tr></thead><tbody>'+installmentCaptureRows.map((r,i)=>'<tr><td>'+esc(r.date||'')+' '+esc(r.merchant)+'</td><td>'+r.remaining+'회</td><td>'+won(r.remainingAmount)+'</td></tr>').join('')+'</tbody></table>':'<div class="sub">분석된 잔여 할부가 없습니다.</div>';const a=document.getElementById('applyInstallmentCaptureBtn');if(a)a.style.display=installmentCaptureRows.length?'inline-block':'none'}async function analyzeInstallmentCapture(){const f=document.getElementById('installmentCaptureFile')?.files?.[0];if(!f){document.getElementById('installmentCaptureStatus').textContent='이미지를 먼저 선택하세요.';return}try{document.getElementById('installmentCaptureStatus').textContent='이미지에서 할부 내역을 읽는 중입니다.';await loadOcrEngine();const o=await Tesseract.recognize(f,'kor+eng');installmentCaptureRows=parseInstallmentCaptureText(o.data.text);renderInstallmentCapturePreview();document.getElementById('installmentCaptureStatus').textContent=installmentCaptureRows.length+'건을 찾았습니다.'}catch(e){document.getElementById('installmentCaptureStatus').textContent='이미지를 읽지 못했습니다. 캡처를 다시 선택해 주세요.'}}function applyInstallmentCapture(){let n=0;for(const r of installmentCaptureRows){const key=String(r.merchant).replace(/[^가-힣a-z0-9]/gi,'').replace(/일반/g,'');let ms=state.transactions.filter(t=>t.card==='KB'&&isInstallment(t)&&String(t.merchant).replace(/[^가-힣a-z0-9]/gi,'').replace(/일반/g,'').includes(key));if(r.date){const ex=ms.filter(t=>normalizeDate(t.date)===normalizeDate(r.date));if(ex.length)ms=ex}if(ms.length){const t=ms.sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];t.installmentRemaining=r.remaining;t.installmentRemainingAmount=r.remainingAmount;t.installmentCurrentAmount=r.currentAmount;n++}}save();render();document.getElementById('installmentCaptureStatus').textContent=n+'건을 반영했습니다.'}function clearInstallmentCapture(){installmentCaptureRows=[];document.getElementById('installmentCapturePreview').innerHTML='';document.getElementById('installmentCaptureStatus').textContent='';}
 document.addEventListener('click',e=>{const d=document.querySelector('.act-more');if(!d||!d.open)return;if(!d.contains(e.target)||e.target.closest('.menu-item'))setTimeout(()=>{d.open=false},0)});
 </script>
+<style id="ios-v1">
+:root{--ios-bg:#f2f2f7;--ios-card:#fff;--ios-text:#000;--ios-sub:rgba(60,60,67,.6);--ios-sep:rgba(60,60,67,.12);--ios-blue:#007aff;--ios-fill:rgba(120,120,128,.12);--ios-tab:rgba(249,249,249,.82)}
+@media(prefers-color-scheme:dark){:root{--ios-bg:#000;--ios-card:#1c1c1e;--ios-text:#fff;--ios-sub:rgba(235,235,245,.6);--ios-sep:rgba(84,84,88,.4);--ios-blue:#0a84ff;--ios-fill:rgba(120,120,128,.24);--ios-tab:rgba(28,28,30,.82)}}
+html{background:var(--ios-bg)}
+body{background:var(--ios-bg)!important;color:var(--ios-text)!important;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px!important;margin:0 auto!important;padding:8px 16px calc(96px + env(safe-area-inset-bottom))!important}
+#supaAuth{max-width:760px!important;margin:10px auto 0!important;background:var(--ios-card)!important;border:0!important;border-radius:16px!important;color:var(--ios-text);box-shadow:none!important}
+@media(max-width:800px){#supaAuth{margin:10px 16px 0!important}}
+#supaAuthStatus{color:var(--ios-sub)!important}
+#supaEmail,#supaCode{background:var(--ios-fill)!important;border:0!important;border-radius:10px!important;color:var(--ios-text)!important;min-height:40px}
+#supaLogin,#supaVerify{background:var(--ios-blue)!important;border-radius:10px!important;min-height:40px}
+#supaLogout{background:var(--ios-fill)!important;color:var(--ios-blue)!important;border-radius:10px!important;min-height:40px}
+.top{display:block!important;margin:14px 2px 14px!important}
+.eyebrow{display:none!important}
+.title{font-size:34px!important;font-weight:800!important;letter-spacing:-.02em!important;color:var(--ios-text)!important;margin:0!important}
+.desc{color:var(--ios-sub)!important;font-size:14px!important;margin:6px 0 0!important;line-height:1.45!important}
+.top .actions{margin-top:14px!important;display:flex!important;gap:8px!important;flex-wrap:wrap!important;justify-content:flex-start!important}
+.panel,.card{background:var(--ios-card)!important;border:0!important;border-radius:18px!important;box-shadow:none!important;padding:18px!important;margin-bottom:14px!important;color:var(--ios-text)}
+.panel-title{font-size:19px!important;font-weight:700!important;letter-spacing:-.01em;color:var(--ios-text)!important}
+.sub,.kpi-note,.notice{color:var(--ios-sub)!important}
+.notice{background:var(--ios-fill)!important;border:0!important;border-radius:12px!important;padding:12px!important}
+.grid{gap:12px!important}
+.kpi{font-size:30px!important;font-weight:800!important;letter-spacing:-.02em}
+.kpi.blue{color:var(--ios-blue)!important}
+.kpi-label{color:var(--ios-sub)!important;font-size:13px!important;font-weight:600!important}
+.btn{border:0!important;border-radius:12px!important;background:var(--ios-fill)!important;color:var(--ios-blue)!important;font-weight:600!important;min-height:44px;padding:10px 16px!important;cursor:pointer}
+.btn.primary{background:var(--ios-blue)!important;color:#fff!important}
+.btn.ghost{background:var(--ios-fill)!important;color:var(--ios-blue)!important}
+.btn:active{opacity:.6}
+input,select,textarea{background:var(--ios-fill)!important;border:0!important;border-radius:10px!important;color:var(--ios-text)!important;min-height:44px;padding:10px 12px!important;font-size:16px!important}
+textarea{min-height:auto}
+label{color:var(--ios-sub)!important;font-size:13px!important;font-weight:600!important}
+.table th{color:var(--ios-sub)!important;font-size:12px!important;border-bottom:1px solid var(--ios-sep)!important}
+.table td{border-bottom:1px solid var(--ios-sep)!important;color:var(--ios-text)}
+.modal{background:var(--ios-card)!important;color:var(--ios-text)!important;border-radius:20px!important}
+.toast{border-radius:14px!important}
+.topBtn{display:none!important}
+.ios-page{display:none}
+.ios-page.on{display:block;animation:iosIn .18s ease}
+@keyframes iosIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.ios-tabbar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--ios-tab);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--ios-sep);padding-bottom:env(safe-area-inset-bottom)}
+.ios-tabbar-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.ios-tab{border:0;background:none;padding:7px 0 5px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#8e8e93;font-size:10px;font-weight:600;cursor:pointer;position:relative;font-family:inherit}
+.ios-tab svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ios-tab.on{color:var(--ios-blue)}
+.ios-badge{position:absolute;top:3px;left:calc(50% + 6px);background:#ff3b30;color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:none;align-items:center;justify-content:center;padding:0 5px}
+.ios-badge.show{display:flex}
+.ios-alert{display:none;width:100%;text-align:left;border:0;background:var(--ios-card);border-radius:18px;padding:16px 18px;margin-bottom:14px;cursor:pointer;color:var(--ios-text);font-family:inherit;align-items:center;gap:12px}
+.ios-alert.show{display:flex}
+.ios-alert .ic{width:38px;height:38px;border-radius:10px;background:#ff9500;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ios-alert .ic svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ios-alert b{display:block;font-size:16px}
+.ios-alert span{display:block;color:var(--ios-sub);font-size:13px;margin-top:2px}
+.ios-alert .chev{margin-left:auto;color:#c7c7cc;font-size:20px;font-weight:600}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr!important}.grid .card:first-child{grid-column:1/-1}.grid .card:first-child .kpi{font-size:38px!important}.two-col{grid-template-columns:1fr!important}.top .actions .btn,.top .actions select{width:auto!important}.act-import{display:flex;gap:8px}}
+</style>
+<script id="ios-v1-js">
+(function(){
+var wrap=document.querySelector('.wrap');if(!wrap)return;
+var tabs=[['home','홈'],['list','내역'],['settle','정산'],['manage','관리']];
+var pages={};
+tabs.forEach(function(t){var d=document.createElement('div');d.className='ios-page';d.id='ios-page-'+t[0];pages[t[0]]=d;wrap.appendChild(d)});
+var titleMap={'정산 기간':'settle','앱 사용내역·문자·알림 가져오기':'manage','개인 소비 한도 현황':'home','명세서 결제금액':'settle','K-패스 교통비':'settle','고정지출 관리':'manage','사용처 자동 분류 규칙':'manage','거래 추가':'manage','KB 할부 관리':'settle','선결제 내역':'settle','거래 내역':'list'};
+var importPanel=null;
+Array.prototype.slice.call(wrap.children).forEach(function(el){
+  if(el.classList&&el.classList.contains('ios-page'))return;
+  if(el.tagName==='HEADER')return;
+  var tab='home';
+  if(el.classList&&el.classList.contains('grid'))tab='home';
+  else if(el.classList&&el.classList.contains('two-col'))tab='settle';
+  else{var pt=el.querySelector?el.querySelector('.panel-title'):null;var name=pt?pt.textContent.trim():'';tab=titleMap[name]||'manage';if(name.indexOf('가져오기')>-1)importPanel=el}
+  pages[tab].appendChild(el);
+});
+var alert=document.createElement('button');alert.type='button';alert.className='ios-alert';alert.id='iosCandidateAlert';
+alert.innerHTML='<span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><b id="iosCandidateTitle">자동 수집 후보</b><span>확인하고 반영해 주세요</span></span><span class="chev">›</span>';
+pages.home.insertBefore(alert,pages.home.firstChild);
+var icons={
+home:'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
+list:'<svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></svg>',
+settle:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg>',
+manage:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>'};
+var bar=document.createElement('nav');bar.className='ios-tabbar';
+bar.innerHTML='<div class="ios-tabbar-in">'+tabs.map(function(t){return '<button type="button" class="ios-tab" data-tab="'+t[0]+'">'+icons[t[0]]+t[1]+(t[0]==='manage'?'<span class="ios-badge" id="iosManageBadge"></span>':'')+'</button>'}).join('')+'</div>';
+document.body.appendChild(bar);
+var titleEl=wrap.querySelector('.title'),descEl=wrap.querySelector('.desc'),actionsEl=wrap.querySelector('.top .actions');
+var titles={home:'생활비 카드 정산',list:'거래 내역',settle:'정산',manage:'관리'};
+var scrolls={};
+function go(tab,scrollToImport){
+  var cur=document.querySelector('.ios-page.on');
+  if(cur)scrolls[cur.id]=window.scrollY;
+  tabs.forEach(function(t){pages[t[0]].classList.toggle('on',t[0]===tab)});
+  bar.querySelectorAll('.ios-tab').forEach(function(b){b.classList.toggle('on',b.dataset.tab===tab)});
+  if(titleEl)titleEl.textContent=titles[tab];
+  if(descEl)descEl.style.display=tab==='home'?'':'none';
+  if(actionsEl)actionsEl.style.display=tab==='home'?'':'none';
+  try{localStorage.setItem('iosTab',tab)}catch(e){}
+  if(scrollToImport&&importPanel){setTimeout(function(){importPanel.scrollIntoView({behavior:'smooth',block:'start'})},60)}
+  else window.scrollTo(0,scrolls['ios-page-'+tab]||0);
+}
+bar.addEventListener('click',function(e){var b=e.target.closest('.ios-tab');if(b)go(b.dataset.tab)});
+alert.addEventListener('click',function(){go('manage',true)});
+function refreshBadge(){
+  var n=0,status=document.getElementById('captureStatus'),preview=document.getElementById('capturePreview');
+  var m=status?status.textContent.match(/후보\s*(\d+)\s*건/):null;
+  if(m)n=parseInt(m[1],10);
+  else if(preview&&preview.querySelector('tbody tr'))n=preview.querySelectorAll('tbody tr').length;
+  var badge=document.getElementById('iosManageBadge');
+  if(badge){badge.textContent=n;badge.classList.toggle('show',n>0)}
+  alert.classList.toggle('show',n>0);
+  var t=document.getElementById('iosCandidateTitle');
+  if(t&&n>0)t.textContent='자동 수집 후보 '+n+'건';
+}
+['captureStatus','capturePreview'].forEach(function(id){var el=document.getElementById(id);if(el)new MutationObserver(refreshBadge).observe(el,{childList:true,subtree:true,characterData:true})});
+refreshBadge();
+var saved='home';try{saved=localStorage.getItem('iosTab')||'home'}catch(e){}
+go(titles[saved]?saved:'home');
+window.__iosGoTab=go;
+})();
+</script>
 </body>
 </html>
