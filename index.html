@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0040';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0116';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -941,7 +941,7 @@ html.ios-dark #fixedDetails thead th{background:#151c28}
 </style>
 
 <script id="ios-v28">
-(function(){function add(){var t=document.getElementById('fixedToggle');if(!t||document.getElementById('restoreChatgptBtn'))return;var body=document.getElementById('fixedBody');if(body&&/ChatGPT/.test(body.textContent))return;var b=document.createElement('button');b.id='restoreChatgptBtn';b.type='button';b.className='btn small ghost';b.textContent='ChatGPT 복원';b.onclick=function(){var d=document.getElementById('fixedDetails');if(d)d.hidden=false;var n=document.getElementById('fixedName'),a=document.getElementById('fixedAmount'),c=document.getElementById('fixedCategory');if(n)n.value='ChatGPT';if(a)a.value='29858';if(c)c.value='AI';var day=document.getElementById('fixedDay');if(day)day.focus()};t.parentNode.insertBefore(b,t)}setTimeout(add,900);setInterval(add,3000)})();
+(function(){function add(){var t=document.getElementById('fixedToggle');if(!t||document.getElementById('restoreChatgptBtn'))return;var body=document.getElementById('fixedBody');if(body&&/ChatGPT/.test(body.textContent))return;var b=document.createElement('button');b.id='restoreChatgptBtn';b.type='button';b.className='btn small ghost';b.textContent='ChatGPT 복원';b.onclick=function(){var d=document.getElementById('fixedDetails');if(d)d.hidden=false;var n=document.getElementById('fixedName'),a=document.getElementById('fixedAmount'),c=document.getElementById('fixedCategory');if(n)n.value='ChatGPT';if(a)a.value='29858';if(c)c.value='AI';var day=document.getElementById('fixedDay');if(day)day.value='3';var m=document.getElementById('fixedMethod');if(m)m.value='KB 국민카드'};t.parentNode.insertBefore(b,t)}setTimeout(add,900);setInterval(add,3000)})();
 </script>
 </body>
 </html>
