@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0123';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0809';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -947,5 +947,18 @@ html.ios-dark #fixedDetails thead th{background:#151c28}
 <style id="ios-v29">
 #fixedDetails .table-wrap{border:0!important;border-radius:0!important;background:transparent!important}
 </style>
+
+<style id="ios-v30">
+@media(min-width:701px){
+#txBody select{min-width:118px!important;width:118px!important;padding:6px 26px 6px 10px!important;font-size:13px!important}
+#parseTextBtn,#refreshSmsBtn,#issueTokenBtn,#applyCaptureBtn{min-height:40px!important;padding:9px 14px!important;font-size:14px!important}
+.capture-actions{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:8px}
+#applyCaptureBtn{grid-column:1/-1}
+#fixedDetails .table-wrap{margin-top:18px!important}
+}
+</style>
+<script id="ios-v30js">
+(function(){function wrap(){var ids=['parseTextBtn','refreshSmsBtn','issueTokenBtn','applyCaptureBtn'];var first=document.getElementById(ids[0]);if(!first||document.querySelector('.capture-actions'))return;var w=document.createElement('div');w.className='capture-actions';first.parentNode.insertBefore(w,first);ids.forEach(function(id){var el=document.getElementById(id);if(el)w.appendChild(el)})}setTimeout(wrap,700)})();
+</script>
 </body>
 </html>
