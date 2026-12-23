@@ -331,9 +331,12 @@ async function loadSmsCandidates(quiet){
     row._smsCandidateId=c.id;row._autoCollected=true;row._receivedAt=c.received_at;row.memo='자동 수집 문자';
     return row;
   });
-  captureRows=[...auto,...captureRows.filter(x=>!x._smsCandidateId)];
+  const fixedAuto=auto.filter(r=>r.smsType!=='cancel'&&typeof fixedExpenseMatch==='function'&&fixedExpenseMatch(r,r.card,Number(r.amount||0)));
+  if(fixedAuto.length)await resolveSmsCandidates(fixedAuto.map(r=>r._smsCandidateId),'dismissed');
+  const visibleAuto=auto.filter(r=>!fixedAuto.includes(r));
+  captureRows=[...visibleAuto,...captureRows.filter(x=>!x._smsCandidateId)];
   renderCapturePreview(captureRows);
-  if(auto.length||!quiet)$('captureStatus').textContent=auto.length?`자동 수집 후보 ${auto.length}건이 있습니다. 확인한 뒤 반영하세요.`:'자동 수집 후보가 없습니다.';
+  if(visibleAuto.length||fixedAuto.length||!quiet)$('captureStatus').textContent=(visibleAuto.length?`자동 수집 후보 ${visibleAuto.length}건이 있습니다. 확인한 뒤 반영하세요.`:'자동 수집 후보가 없습니다.')+(fixedAuto.length?` 고정지출 결제 ${fixedAuto.length}건은 따로 내역을 만들지 않고 자동 제외했습니다.`:'');
  }catch(e){
   console.warn('sms candidates load failed',e);
   if(!quiet)$('captureStatus').textContent='자동 수집 후보를 불러오지 못했습니다. Supabase SQL이 실행됐는지, 로그인 상태인지 확인해 주세요.';
@@ -880,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261223-2352';window.__iosBuild=BUILD;
+(function(){var BUILD='20261223-2355';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
