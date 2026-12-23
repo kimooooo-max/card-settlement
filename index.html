@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261223-2358';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0008';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -902,6 +902,20 @@ setTimeout(check,1200);setInterval(check,20000);window.addEventListener('focus',
 #fixedDetails td{white-space:nowrap;padding:9px 6px!important;font-size:13px}
 #fixedDetails td:first-child{max-width:0;overflow:hidden;text-overflow:ellipsis;width:55%}
 #fixedDetails .sub{display:none}
+</style>
+
+<style id="ios-v24">
+#fixedDetails{overflow:hidden}
+#fixedDetails .table-wrap{overflow:hidden!important}
+#fixedDetails table{display:table!important;table-layout:fixed}
+#fixedDetails th:nth-child(4),#fixedDetails td:nth-child(4){display:table-cell!important;width:44px;text-align:center}
+#fixedDetails th:nth-child(1),#fixedDetails td:nth-child(1){width:auto}
+#fixedDetails th:nth-child(5),#fixedDetails td:nth-child(5){width:86px;text-align:right}
+#fixedDetails th:nth-child(6),#fixedDetails td:nth-child(6){width:52px;text-align:center}
+#fixedDetails th:nth-child(7),#fixedDetails td:nth-child(7){width:54px;text-align:right}
+#fixedDetails td{padding:8px 4px!important;font-size:13px}
+#fixedDetails td .btn{padding:6px 8px!important;font-size:12px;min-height:0!important}
+#fixedDetails th{padding:6px 4px!important;font-size:11px}
 </style>
 </body>
 </html>
