@@ -879,5 +879,14 @@ html:not(.ios-dark) .kpi-label{color:rgba(20,39,63,.72)!important;font-weight:70
 html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
+<script id="ios-v21">
+(function(){var BUILD='20261223-2334';window.__iosBuild=BUILD;
+function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
+fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
+if(m&&m[1]!==BUILD){sessionStorage.setItem('iosReloaded',BUILD);location.replace(location.pathname+'?v='+m[1]);}
+}).catch(function(){});}
+setTimeout(check,1500);document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});})();
+</script>
 </body>
 </html>
