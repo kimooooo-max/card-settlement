@@ -722,5 +722,23 @@ if(actions&&orig){
 }
 })();
 </script>
+<style id="ios-v4">
+.ios-apply-btn{margin-left:auto;background:var(--ios-blue);color:#fff!important;font-size:14px!important;font-weight:700;padding:9px 16px;border-radius:999px;white-space:nowrap}
+.ios-alert .chev{margin-left:0}
+</style>
+<script id="ios-v4-js">
+(function(){
+var alert=document.getElementById('iosCandidateAlert');
+if(!alert)return;
+var btn=document.createElement('span');btn.className='ios-apply-btn';btn.textContent='모두 반영';
+var chev=alert.querySelector('.chev');if(chev)chev.remove();
+alert.appendChild(btn);
+btn.addEventListener('click',function(e){
+  e.stopPropagation();e.preventDefault();
+  var apply=document.getElementById('applyCaptureBtn');
+  if(apply)apply.click();
+});
+})();
+</script>
 </body>
 </html>
