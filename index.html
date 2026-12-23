@@ -660,5 +660,38 @@ go(titles[saved]?saved:'home');
 window.__iosGoTab=go;
 })();
 </script>
+<style id="ios-v2">
+*{box-sizing:border-box}
+.field{min-width:0}
+.field input,.field select,.field textarea{width:100%}
+.check{white-space:nowrap;display:flex;align-items:center;gap:6px}
+.check input{width:auto!important;min-height:auto}
+.form-grid{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+.rule-form{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto minmax(0,1fr)!important}
+@media(min-width:900px){
+body{padding-left:216px}
+#supaAuth{max-width:1120px!important;margin:14px auto 0!important}
+.wrap{max-width:1120px!important;padding:10px 28px 48px!important}
+.ios-tabbar{left:0;right:auto;top:0;bottom:0;width:216px;border-top:0;border-right:.5px solid var(--ios-sep);padding:64px 12px 20px}
+.ios-tabbar-in{display:flex;flex-direction:column;gap:4px;max-width:none}
+.ios-tab{flex-direction:row;justify-content:flex-start;gap:12px;font-size:16px;font-weight:600;padding:11px 14px;border-radius:12px;color:var(--ios-text)}
+.ios-tab svg{width:23px;height:23px}
+.ios-tab.on{background:var(--ios-fill);color:var(--ios-blue)}
+.ios-badge{position:static;margin-left:auto}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.two-col{grid-template-columns:1fr 1fr!important;gap:14px}
+.title{font-size:32px!important}
+}
+@media(max-width:899px){.form-grid,.rule-form{grid-template-columns:1fr 1fr!important}}
+@media(max-width:560px){.form-grid,.rule-form{grid-template-columns:1fr!important}}
+</style>
+<script id="ios-v2-js">
+document.addEventListener('keydown',function(e){
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+  var map={'1':'home','2':'list','3':'settle','4':'manage'};
+  if(map[e.key]&&window.__iosGoTab)window.__iosGoTab(map[e.key]);
+});
+</script>
 </body>
 </html>
