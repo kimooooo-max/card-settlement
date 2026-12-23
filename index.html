@@ -693,5 +693,34 @@ document.addEventListener('keydown',function(e){
   if(map[e.key]&&window.__iosGoTab)window.__iosGoTab(map[e.key]);
 });
 </script>
+<style id="ios-v3">
+.btn{white-space:nowrap}
+.top .actions.ios-hide{display:none!important}
+.form-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
+.rule-form{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))!important}
+.fixed-form{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
+.panel .form-grid[style]{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important}
+.field label{display:block;margin-bottom:5px;white-space:nowrap}
+select{text-overflow:ellipsis}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px}
+.period{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end}
+@media(min-width:900px){
+body{padding-left:196px}
+.ios-tabbar{width:196px;padding:56px 10px 20px}
+.wrap{padding:10px 22px 48px!important}
+}
+</style>
+<script id="ios-v3-js">
+(function(){
+var actions=document.querySelector('.top .actions');
+var orig=window.__iosGoTab;
+if(actions&&orig){
+  window.__iosGoTab=function(tab,scroll){orig(tab,scroll);actions.classList.toggle('ios-hide',tab!=='home')};
+  document.querySelectorAll('.ios-tab').forEach(function(b){b.addEventListener('click',function(){actions.classList.toggle('ios-hide',b.dataset.tab!=='home')})});
+  var cur=document.querySelector('.ios-tab.on');
+  if(cur)actions.classList.toggle('ios-hide',cur.dataset.tab!=='home');
+}
+})();
+</script>
 </body>
 </html>
