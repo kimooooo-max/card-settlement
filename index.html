@@ -838,5 +838,28 @@ input,select,.btn{min-height:46px!important;font-size:15px!important}
 .act-import select{background:#fdfcf9!important;border:1.5px solid rgba(22,54,95,.35)!important;font-weight:700;color:#16365f!important}
 .act-import label.btn{background:rgba(194,161,100,.22)!important;border:1.5px solid rgba(194,161,100,.65)!important;color:#7a5c22!important;font-weight:700}
 </style>
+<style id="ios-v18">
+#iosThemeBtn{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:16px;z-index:120;width:42px;height:42px;border-radius:50%;border:1px solid rgba(194,161,100,.55);background:rgba(253,252,249,.9);color:#16365f;font-size:19px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(22,54,95,.14);cursor:pointer}
+html.ios-dark{--ios-bg:#0d1420;--ios-card:#151c28;--ios-text:#f2f0ea;--ios-sub:rgba(235,232,224,.62);--ios-sep:rgba(194,161,100,.22);--ios-fill:rgba(120,130,150,.22);--ios-tab:rgba(13,20,32,.88)}
+html.ios-dark body{background:linear-gradient(180deg,#0d1420,#070b12 340px)!important;color:#f2f0ea!important}
+html.ios-dark .panel,html.ios-dark .card{background:#151c28!important;color:#f2f0ea!important;border-color:rgba(194,161,100,.18)!important}
+html.ios-dark input,html.ios-dark select,html.ios-dark textarea{background:#1b2434!important;color:#f2f0ea!important;border-color:rgba(194,161,100,.3)!important}
+html.ios-dark .ios-tabbar{background:rgba(13,20,32,.92)!important}
+html.ios-dark .ios-tab{color:rgba(235,232,224,.55)!important}
+html.ios-dark .ios-tab.on{color:#e8cf9e!important;background:rgba(194,161,100,.18)!important}
+html.ios-dark #iosThemeBtn{background:rgba(21,28,40,.92);color:#e8cf9e}
+html.ios-light{--ios-bg:#efede8;--ios-card:#fdfcf9;--ios-text:#1c2733;--ios-sub:rgba(28,39,51,.58);--ios-sep:rgba(22,54,95,.12);--ios-fill:rgba(22,54,95,.07);--ios-tab:rgba(247,245,240,.9)}
+html.ios-light body{background:linear-gradient(180deg,#e9e7e0,#efede8 340px)!important;color:#1c2733!important}
+html.ios-light .panel,html.ios-light .card{background:#fdfcf9!important;color:#1c2733!important}
+html.ios-light input,html.ios-light select,html.ios-light textarea{background:#fff!important;color:#1c2733!important}
+html.ios-light .ios-tabbar{background:rgba(247,245,240,.94)!important}
+</style>
+<script>
+(function(){var KEY='iosTheme';function eff(){var s=localStorage.getItem(KEY);if(s)return s;return matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'}
+function apply(t){document.documentElement.classList.toggle('ios-dark',t==='dark');document.documentElement.classList.toggle('ios-light',t==='light');var b=document.getElementById('iosThemeBtn');if(b)b.textContent=t==='dark'?'☀':'☾'}
+var btn=document.createElement('button');btn.id='iosThemeBtn';btn.type='button';btn.setAttribute('aria-label','다크모드 전환');
+btn.onclick=function(){var t=eff()==='dark'?'light':'dark';localStorage.setItem(KEY,t);apply(t)};
+document.body.appendChild(btn);apply(eff());})();
+</script>
 </body>
 </html>
