@@ -813,5 +813,12 @@ body{min-height:100vh}
 table td select{width:auto!important;max-width:148px;min-height:34px!important;font-size:13px!important;padding:5px 26px 5px 10px!important;border-radius:9px!important}
 table td{padding-top:10px!important;padding-bottom:10px!important}
 </style>
+<style id="ios-v15">
+.toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+@media(min-width:700px){.toolbar{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.toolbar select{min-height:36px!important;height:36px;font-size:13px!important}
+.toolbar #search{min-height:40px}
+table td select{max-width:132px!important;min-height:32px!important;height:32px}
+</style>
 </body>
 </html>
