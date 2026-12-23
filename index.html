@@ -880,7 +880,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261223-2334';window.__iosBuild=BUILD;
+(function(){var BUILD='20261223-2350';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -888,5 +888,8 @@ if(m&&m[1]!==BUILD){sessionStorage.setItem('iosReloaded',BUILD);location.replace
 }).catch(function(){});}
 setTimeout(check,1500);document.addEventListener('visibilitychange',function(){if(!document.hidden)check()});})();
 </script>
+<style id="ios-v22">
+#capturePreview input,#capturePreview select{height:52px!important;min-height:52px!important;font-size:16px!important;border-radius:14px!important;box-sizing:border-box}
+</style>
 </body>
 </html>
