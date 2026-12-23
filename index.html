@@ -191,7 +191,7 @@ function included(t){return t.include&&inPeriod(t)}
 function valueOf(t){return state.settlementBasis==='bill'?Number(t.billAmount??t.amount??0):Number(t.amount??0)}
 function toggleFixedExpenses(){const d=$('fixedDetails'),b=$('fixedToggle');d.hidden=!d.hidden;b.textContent=d.hidden?'펼치기':'접기';localStorage.setItem('fixed-collapsed',d.hidden?'1':'0')}function initFixedCollapse(){const d=$('fixedDetails'),b=$('fixedToggle');if(!d||!b)return;d.hidden=localStorage.getItem('fixed-collapsed')!=='0';b.textContent=d.hidden?'펼치기':'접기'}function renderFixedExpenses(){const active=state.fixedExpenses.filter(x=>x.active!==false), total=active.reduce((a,x)=>a+x.amount,0);$('fixedExpectedTotal').textContent=`월 예상 ${won(total)}`;$('fixedBody').innerHTML=active.length?active.map(x=>`<tr><td><strong>${esc(x.name)}</strong>${x.memo?`<div class="sub">${esc(x.memo)}</div>`:''}</td><td>${esc(x.category)}</td><td>${esc(x.method)}</td><td>${x.day?`${x.day}일`:'미정'}</td><td class="amount-cell">${won(x.amount)}</td><td><span class="pill ${x.include?'in':'out'}">${x.include?'포함':'제외'}</span></td><td><button class="btn small danger" onclick="removeFixed('${x.id}')">삭제</button></td></tr>`).join(''):'<tr><td colspan="7" class="empty">등록된 고정지출이 없습니다.</td></tr>';
  const by={};active.forEach(x=>by[x.method]=(by[x.method]||0)+x.amount);$('fixedExpectedTotal').title=Object.entries(by).map(([k,v])=>`${k}: ${won(v)}`).join(' / ')}
-function removeFixed(id){state.fixedExpenses=state.fixedExpenses.filter(x=>x.id!==id);save();render();toast('고정지출을 삭제했습니다.')}
+function removeFixed(id){const item=state.fixedExpenses.find(x=>x.id===id);if(!item)return;if(!confirm(item.name+' '+won(item.amount)+' 고정지출을 삭제할까요?'))return;try{localStorage.setItem('lastDeletedFixed',JSON.stringify(item))}catch(e){}state.fixedExpenses=state.fixedExpenses.filter(x=>x.id!==id);save();render();toast(item.name+' 삭제됨 · 관리 탭에서 복원 가능')}function restoreLastFixed(){try{const item=JSON.parse(localStorage.getItem('lastDeletedFixed')||'null');if(!item){toast('복원할 고정지출이 없습니다.');return}if(state.fixedExpenses.some(x=>x.id===item.id)){toast('이미 목록에 있습니다.');return}state.fixedExpenses.push(item);localStorage.removeItem('lastDeletedFixed');save();render();toast(item.name+' 복원했습니다.')}catch(e){toast('복원에 실패했습니다.')}}
 function renderRules(){$('ruleList').innerHTML=state.merchantRules.length?state.merchantRules.map(r=>`<div class="rule-chip"><strong>${esc(r.keyword)}</strong><span>→ ${esc(r.purpose)} · ${esc(r.category)} · ${r.include?'정산 포함':'정산 제외'}${r.settlementAmount!==undefined&&r.settlementAmount!==null&&r.settlementAmount!==''?' · 받을 금액 '+won(r.settlementAmount):''}</span><button class="btn small danger" onclick="removeRule('${r.id}')">삭제</button></div>`).join(''):'<div class="sub">등록된 규칙이 없습니다.</div>'}
 function removeRule(id){state.merchantRules=state.merchantRules.filter(r=>r.id!==id);save();renderRules();toast('분류 규칙을 삭제했습니다.')}
 function isTransportMerchant(t){return /(교통|버스|지하철|택시|티머니|대중교통|카카오T|철도|기차|KTX|고속버스|시내버스|마을버스)/i.test(String(t?.merchant||''))}function selectedBillingMonth(){const [y,m]=String(state.from||iso(new Date())).split('-').map(Number);return iso(new Date(y,m,1)).slice(0,7)}
@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0014';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0037';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -929,5 +929,9 @@ setTimeout(check,1200);setInterval(check,20000);window.addEventListener('focus',
 #fixedForm input,#fixedForm select{min-height:46px!important}
 }
 </style>
+
+<script id="ios-v26">
+(function(){function add(){var t=document.getElementById('fixedToggle');if(!t||document.getElementById('restoreFixedBtn'))return;var b=document.createElement('button');b.id='restoreFixedBtn';b.type='button';b.className='btn small ghost';b.textContent='삭제 복원';b.onclick=function(){if(window.restoreLastFixed)restoreLastFixed()};t.parentNode.insertBefore(b,t)}setTimeout(add,800);setInterval(add,3000)})();
+</script>
 </body>
 </html>
