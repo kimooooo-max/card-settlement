@@ -753,5 +753,23 @@ btn.addEventListener('click',function(e){
 .modal textarea{height:min(46vh,380px)!important;font-size:15px!important;line-height:1.75!important;padding:16px!important;background:var(--ios-fill)!important;border:0!important;border-radius:14px!important;color:var(--ios-text);font-family:inherit}
 @media(min-width:900px){.modal-back{padding-left:214px!important}}
 </style>
+<style id="ios-v9">
+:root{--ios-blue:#0a6cff}
+body{background:linear-gradient(180deg,#eef1f7 0%,#f5f6fa 240px,#f2f2f7 100%)!important}
+@media(prefers-color-scheme:dark){body{background:linear-gradient(180deg,#101116 0%,#000 320px)!important}}
+.panel,.kpi-card,.card{border-radius:22px!important;box-shadow:0 1px 2px rgba(16,24,40,.04),0 10px 30px rgba(16,24,40,.05)!important;border:.5px solid rgba(16,24,40,.05)}
+.grid>*:first-child{background:linear-gradient(135deg,#0a6cff 0%,#3d8bff 55%,#6db3ff 100%)!important;color:#fff!important;border:0}
+.grid>*:first-child .kpi,.grid>*:first-child .kpi-label,.grid>*:first-child .kpi-note,.grid>*:first-child .sub{color:#fff!important}
+.grid>*:first-child .kpi-note,.grid>*:first-child .sub{opacity:.85}
+.grid>*:first-child .btn{background:rgba(255,255,255,.18)!important;color:#fff!important;border:.5px solid rgba(255,255,255,.35)}
+.title{letter-spacing:-.03em!important}
+.panel-title{letter-spacing:-.02em}
+.btn.primary{background:linear-gradient(180deg,#1a7dff,#0066f0)!important;box-shadow:0 6px 16px rgba(0,102,240,.28);border:0!important}
+.btn{border-radius:12px!important;font-weight:650}
+input,select,textarea{border-radius:12px!important}
+.ios-tabbar{backdrop-filter:saturate(180%) blur(24px);-webkit-backdrop-filter:saturate(180%) blur(24px)}
+@media(min-width:900px){.ios-tab.on{background:linear-gradient(90deg,rgba(10,108,255,.14),rgba(10,108,255,.06))!important}}
+.kpi{letter-spacing:-.03em!important}
+</style>
 </body>
 </html>
