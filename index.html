@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0008';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0010';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -916,6 +916,18 @@ setTimeout(check,1200);setInterval(check,20000);window.addEventListener('focus',
 #fixedDetails td{padding:8px 4px!important;font-size:13px}
 #fixedDetails td .btn{padding:6px 8px!important;font-size:12px;min-height:0!important}
 #fixedDetails th{padding:6px 4px!important;font-size:11px}
+</style>
+
+<style id="ios-v25">
+@media(max-width:700px){
+#fixedForm{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+#fixedForm>*{grid-column:auto!important;width:auto!important;min-width:0!important}
+#fixedForm>.field:first-child{grid-column:1/-1!important}
+#fixedForm>.field:nth-child(6){grid-column:1/-1!important}
+#fixedForm>.check{grid-column:1/-1!important;height:auto!important;padding:2px 0!important}
+#fixedForm>button{grid-column:1/-1!important;width:100%!important}
+#fixedForm input,#fixedForm select{min-height:46px!important}
+}
 </style>
 </body>
 </html>
