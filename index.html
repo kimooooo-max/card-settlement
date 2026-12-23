@@ -331,7 +331,7 @@ async function loadSmsCandidates(quiet){
     row._smsCandidateId=c.id;row._autoCollected=true;row._receivedAt=c.received_at;row.memo='자동 수집 문자';
     return row;
   });
-  const fixedAuto=auto.filter(r=>r.smsType!=='cancel'&&((typeof fixedExpenseMatch==='function'&&fixedExpenseMatch(r,r.card,Number(r.amount||0)))||/youtube|google|구글페이먼트|유튜브/i.test(String(r.merchant||''))));
+  const fixedAuto=auto.filter(r=>r.smsType!=='cancel'&&((typeof fixedExpenseMatch==='function'&&fixedExpenseMatch(r,r.card,Number(r.amount||0)))||/youtube|유튜브/i.test(String(r.merchant||''))));
   if(fixedAuto.length)await resolveSmsCandidates(fixedAuto.map(r=>r._smsCandidateId),'dismissed');
   const visibleAuto=auto.filter(r=>!fixedAuto.includes(r));
   captureRows=[...visibleAuto,...captureRows.filter(x=>!x._smsCandidateId)];
@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0820';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0825';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -971,5 +971,16 @@ html.ios-dark #fixedDetails thead th{background:#151c28}
 #fixedDetails th:nth-child(4),#fixedDetails td:nth-child(4){width:64px!important;text-align:left!important}
 #fixedDetails td{padding-top:11px!important;padding-bottom:11px!important}
 </style>
+
+<style id="ios-v32">
+.toolbar select,.filters select{height:44px!important;min-height:44px!important;line-height:1.4!important;padding:8px 30px 8px 12px!important}
+.capture-actions{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:8px;width:100%!important;margin-top:10px}
+.capture-actions>*{flex:1 1 22%!important}
+.capture-actions>#applyCaptureBtn{flex:1 1 22%!important}
+@media(max-width:700px){.capture-actions>*{flex:1 1 45%!important}}
+</style>
+<script id="ios-v32js">
+(function(){function fix(){var w=document.querySelector('.capture-actions');if(!w)return;var tb=w.parentNode;if(tb&&tb.classList&&tb.classList.contains('toolbar')){tb.parentNode.insertBefore(w,tb);tb.remove()}}setTimeout(fix,800);setInterval(fix,2500)})();
+</script>
 </body>
 </html>
