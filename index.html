@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0834';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0859';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -990,5 +990,10 @@ html.ios-dark #fixedDetails thead th{background:#151c28}
 <script id="ios-v33js">
 (function(){function fit(){document.querySelectorAll('#txBody input[type=number]').forEach(function(el){var n=String(el.value||'').replace(/[^0-9]/g,'').length;el.style.fontSize=(n>=7?13:n>=6?14:15)+'px'})}setTimeout(fit,800);setInterval(fit,2000);document.addEventListener('input',fit)})();
 </script>
+
+<style id="ios-v34">
+#iosThemeBtn{right:124px!important;top:14px!important}
+@media(max-width:700px){#iosThemeBtn{right:16px!important;top:auto!important;bottom:calc(96px + env(safe-area-inset-bottom))!important}}
+</style>
 </body>
 </html>
