@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0825';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0834';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -981,6 +981,14 @@ html.ios-dark #fixedDetails thead th{background:#151c28}
 </style>
 <script id="ios-v32js">
 (function(){function fix(){var w=document.querySelector('.capture-actions');if(!w)return;var tb=w.parentNode;if(tb&&tb.classList&&tb.classList.contains('toolbar')){tb.parentNode.insertBefore(w,tb);tb.remove()}}setTimeout(fix,800);setInterval(fix,2500)})();
+</script>
+
+<style id="ios-v33">
+#txBody .pill{margin-right:10px}
+#txBody input[type=number]{width:104px!important;min-width:104px!important;text-align:right;padding:8px 12px!important;font-weight:600}
+</style>
+<script id="ios-v33js">
+(function(){function fit(){document.querySelectorAll('#txBody input[type=number]').forEach(function(el){var n=String(el.value||'').replace(/[^0-9]/g,'').length;el.style.fontSize=(n>=7?13:n>=6?14:15)+'px'})}setTimeout(fit,800);setInterval(fit,2000);document.addEventListener('input',fit)})();
 </script>
 </body>
 </html>
