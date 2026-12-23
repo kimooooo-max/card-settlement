@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0037';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0038';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -933,5 +933,11 @@ setTimeout(check,1200);setInterval(check,20000);window.addEventListener('focus',
 <script id="ios-v26">
 (function(){function add(){var t=document.getElementById('fixedToggle');if(!t||document.getElementById('restoreFixedBtn'))return;var b=document.createElement('button');b.id='restoreFixedBtn';b.type='button';b.className='btn small ghost';b.textContent='삭제 복원';b.onclick=function(){if(window.restoreLastFixed)restoreLastFixed()};t.parentNode.insertBefore(b,t)}setTimeout(add,800);setInterval(add,3000)})();
 </script>
+
+<style id="ios-v27">
+#fixedDetails .table-wrap{max-height:340px;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;border:1px solid rgba(22,54,95,.12);border-radius:14px}
+#fixedDetails thead th{position:sticky;top:0;background:#fff;z-index:1}
+html.ios-dark #fixedDetails thead th{background:#151c28}
+</style>
 </body>
 </html>
