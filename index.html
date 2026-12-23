@@ -820,5 +820,18 @@ table td{padding-top:10px!important;padding-bottom:10px!important}
 .toolbar #search{min-height:40px}
 table td select{max-width:132px!important;min-height:32px!important;height:32px}
 </style>
+<style id="ios-v16">
+input,select{max-width:100%;min-width:0}
+input[type=date],input[type=month]{width:100%!important;-webkit-appearance:none;appearance:none;text-align:left}
+@media(max-width:899px){
+input,select,.btn{min-height:46px!important;font-size:15px!important}
+.field input,.field select{padding:10px 14px!important}
+.ios-tabbar{padding:8px 10px calc(14px + env(safe-area-inset-bottom))!important}
+.ios-tab{padding:7px 4px 5px;border-radius:16px}
+.ios-tab.on{background:rgba(194,161,100,.28)!important;color:#0e2749!important;font-weight:800}
+.ios-tab.on svg{stroke-width:2.4}
+.ios-tab{color:#8a8578}
+}
+</style>
 </body>
 </html>
