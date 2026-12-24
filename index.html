@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0932';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-1002';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1057,6 +1057,23 @@ html.ios-dark .act-import label.btn{background:#2a2417!important;color:#e8cf9e!i
 </style>
 <script id="ios-v40js">
 (function(){function mig(){try{if(localStorage.getItem('fixedMethodMig1'))return;if(typeof state==='undefined'||!state.fixedExpenses||!state.fixedExpenses.length)return;state.fixedExpenses.forEach(function(f){var n=String(f.name||'');if(/통신비/.test(n))f.method='IBK 카드';else if(/현대해상|보험|청약/.test(n))f.method='통장 이체';else f.method='KB 국민카드'});localStorage.setItem('fixedMethodMig1','1');if(window.save)save();if(window.render)render()}catch(e){}}setTimeout(mig,1500);setInterval(mig,4000)})();
+</script>
+
+<style id="ios-v41">
+@media(max-width:700px){
+#iosThemeBtn{top:auto!important;bottom:calc(92px + env(safe-area-inset-bottom))!important;right:14px!important;height:34px!important;font-size:12px!important;opacity:.95}
+#fixedDetails th:nth-child(3),#fixedDetails td:nth-child(3){display:none!important}
+#fixedDetails th:nth-child(1),#fixedDetails td:nth-child(1){width:34%!important;max-width:none!important}
+#fixedDetails th:nth-child(4),#fixedDetails td:nth-child(4){width:46px!important}
+#fixedDetails th:nth-child(5),#fixedDetails td:nth-child(5){width:92px!important}
+#fixedDetails th:nth-child(6),#fixedDetails td:nth-child(6){width:44px!important}
+#fixedDetails th:nth-child(7),#fixedDetails td:nth-child(7){width:50px!important}
+#fixedDetails td{font-size:13px;padding:10px 3px!important}
+#fixedDetails td:first-child{white-space:normal!important;word-break:keep-all;line-height:1.25}
+}
+</style>
+<script id="ios-v41js">
+(function(){function sub(){if(window.innerWidth>700)return;document.querySelectorAll('#fixedBody tr').forEach(function(tr){var name=tr.children[0],method=tr.children[2];if(!name||!method||name.querySelector('.m-method'))return;var d=document.createElement('div');d.className='m-method';d.textContent=method.textContent.trim();d.style.cssText='font-size:11px;color:#8a94a6;font-weight:500;margin-top:2px';name.appendChild(d)})}setTimeout(sub,900);setInterval(sub,2500)})();
 </script>
 </body>
 </html>
