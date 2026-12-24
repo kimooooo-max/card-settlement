@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0859';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0905';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -995,5 +995,26 @@ html.ios-dark #fixedDetails thead th{background:#151c28}
 #iosThemeBtn{right:124px!important;top:14px!important}
 @media(max-width:700px){#iosThemeBtn{right:16px!important;top:auto!important;bottom:calc(96px + env(safe-area-inset-bottom))!important}}
 </style>
+
+<style id="ios-v35">
+#iosThemeBtn{top:66px!important;right:16px!important;width:auto!important;height:36px!important;border-radius:999px!important;padding:0 14px!important;font-size:13px!important;font-weight:700}
+@media(max-width:700px){#iosThemeBtn{top:66px!important;bottom:auto!important}}
+html.ios-dark body{background:linear-gradient(180deg,#101827,#0b1120)!important}
+html.ios-dark .panel,html.ios-dark .card{background:#151e2e!important;border-color:rgba(255,255,255,.09)!important;color:#e8edf5!important}
+html.ios-dark #supaAuth{background:#101827!important;border-color:rgba(255,255,255,.08)!important;color:#e8edf5!important}
+html.ios-dark table,html.ios-dark .table-wrap{background:transparent!important}
+html.ios-dark thead th{background:#1a2436!important;color:#aeb9ca!important}
+html.ios-dark tbody tr{background:transparent!important}
+html.ios-dark tbody tr:hover{background:#1c2940!important}
+html.ios-dark td{color:#e8edf5!important;border-color:rgba(255,255,255,.08)!important}
+html.ios-dark input,html.ios-dark select,html.ios-dark textarea{background:#1d293d!important;color:#f2f5fa!important;border-color:rgba(255,255,255,.18)!important}
+html.ios-dark select option{background:#1d293d;color:#f2f5fa}
+html.ios-dark .btn.ghost,html.ios-dark .btn.small{background:#22304a!important;color:#e8edf5!important;border-color:rgba(255,255,255,.14)!important}
+html.ios-dark .sub,html.ios-dark label{color:#aeb9ca!important}
+html.ios-dark .pill{background:#263650!important;color:#dbe5f3!important}
+</style>
+<script id="ios-v35js">
+(function(){function label(){var b=document.getElementById('iosThemeBtn');if(!b)return;b.textContent=document.documentElement.classList.contains('ios-dark')?'라이트모드':'다크모드'}setTimeout(label,600);setInterval(label,1500);document.addEventListener('click',function(e){if(e.target&&e.target.id==='iosThemeBtn')setTimeout(label,50)})})();
+</script>
 </body>
 </html>
