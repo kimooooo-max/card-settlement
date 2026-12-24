@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0908';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0915';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1029,6 +1029,14 @@ html.ios-dark .rule-chip{background:#1d293d!important;color:#e8edf5!important;bo
 html.ios-dark ::-webkit-scrollbar{width:10px;height:10px}
 html.ios-dark ::-webkit-scrollbar-track{background:#101827}
 html.ios-dark ::-webkit-scrollbar-thumb{background:#33445f;border-radius:8px}
+</style>
+
+<style id="ios-v37">
+.act-import{display:flex!important;gap:14px!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important}
+.act-import select{border:1.5px solid rgba(22,54,95,.35)!important;border-radius:14px!important;background:#fff!important}
+.act-import label.btn{border:1.5px solid #c2a164!important;border-radius:14px!important;background:#f7efdd!important;color:#7a5c1e!important;margin-left:0!important}
+html.ios-dark .act-import select{background:#1d293d!important;border-color:rgba(255,255,255,.2)!important;color:#f2f5fa!important}
+html.ios-dark .act-import label.btn{background:#2a2417!important;color:#e8cf9e!important}
 </style>
 </body>
 </html>
