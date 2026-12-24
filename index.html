@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0905';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0908';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1016,5 +1016,19 @@ html.ios-dark .pill{background:#263650!important;color:#dbe5f3!important}
 <script id="ios-v35js">
 (function(){function label(){var b=document.getElementById('iosThemeBtn');if(!b)return;b.textContent=document.documentElement.classList.contains('ios-dark')?'라이트모드':'다크모드'}setTimeout(label,600);setInterval(label,1500);document.addEventListener('click',function(e){if(e.target&&e.target.id==='iosThemeBtn')setTimeout(label,50)})})();
 </script>
+
+<style id="ios-v36">
+html.ios-dark{background:#0b1120!important;color-scheme:dark}
+html.ios-light{color-scheme:light}
+.act-import{gap:14px!important}
+.act-import select,.act-import label{border-radius:14px!important}
+html.ios-dark .tv-seg{background:#1d293d!important;border-color:rgba(255,255,255,.14)!important}
+html.ios-dark .tv-seg button{background:transparent!important;color:#c7d2e2!important}
+html.ios-dark .tv-seg button.on,html.ios-dark .tv-seg button.active{background:#2b5cff!important;color:#fff!important}
+html.ios-dark .rule-chip{background:#1d293d!important;color:#e8edf5!important;border-color:rgba(255,255,255,.14)!important}
+html.ios-dark ::-webkit-scrollbar{width:10px;height:10px}
+html.ios-dark ::-webkit-scrollbar-track{background:#101827}
+html.ios-dark ::-webkit-scrollbar-thumb{background:#33445f;border-radius:8px}
+</style>
 </body>
 </html>
