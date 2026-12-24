@@ -118,7 +118,7 @@
     <form id="fixedForm" class="fixed-form">
       <div class="field wide"><label for="fixedName">지출명</label><input required id="fixedName" placeholder="예: 휴대폰 요금, 실손보험, 청약"></div>
       <div class="field"><label for="fixedAmount">월 금액</label><input required type="number" min="0" step="100" id="fixedAmount" placeholder="0"></div>
-      <div class="field"><label for="fixedMethod">결제 수단</label><select id="fixedMethod"><option>IBK 카드</option><option>KB 국민카드</option><option>통장 이체</option><option>기타</option></select></div>
+      <div class="field"><label for="fixedMethod">결제 수단</label><select id="fixedMethod"><option>KB 국민카드</option><option>IBK 카드</option><option>통장 이체</option><option>기타</option></select></div>
       <div class="field"><label for="fixedDay">결제일</label><input type="number" min="1" max="31" id="fixedDay" placeholder="10"></div>
       <div class="field"><label for="fixedCategory">항목</label><select id="fixedCategory"><option>통신</option><option>보험</option><option>청약</option><option>주거</option><option>AI</option><option>구독료</option><option>기타</option></select></div>
       <div class="field wide"><label for="fixedMemo">메모</label><input id="fixedMemo" placeholder="선택 입력"></div>
@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0920';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0932';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1048,6 +1048,15 @@ html.ios-dark .act-import label.btn{background:#2a2417!important;color:#e8cf9e!i
 
 <script id="ios-v39js">
 (function(){function round(){document.querySelectorAll('.act-import select,.act-import label').forEach(function(el){el.style.setProperty('border-radius','14px','important');el.style.setProperty('overflow','visible','important')})}setTimeout(round,500);setInterval(round,2000)})();
+</script>
+
+<style id="ios-v40">
+#fixedDetails th:nth-child(3),#fixedDetails td:nth-child(3){display:table-cell!important;width:82px;text-align:left}
+#fixedDetails th:nth-child(1),#fixedDetails td:nth-child(1){width:30%!important}
+@media(max-width:700px){#fixedDetails th:nth-child(3),#fixedDetails td:nth-child(3){width:64px;font-size:12px}}
+</style>
+<script id="ios-v40js">
+(function(){function mig(){try{if(localStorage.getItem('fixedMethodMig1'))return;if(typeof state==='undefined'||!state.fixedExpenses||!state.fixedExpenses.length)return;state.fixedExpenses.forEach(function(f){var n=String(f.name||'');if(/통신비/.test(n))f.method='IBK 카드';else if(/현대해상|보험|청약/.test(n))f.method='통장 이체';else f.method='KB 국민카드'});localStorage.setItem('fixedMethodMig1','1');if(window.save)save();if(window.render)render()}catch(e){}}setTimeout(mig,1500);setInterval(mig,4000)})();
 </script>
 </body>
 </html>
