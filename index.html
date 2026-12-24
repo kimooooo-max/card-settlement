@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-1002';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-1120';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1075,5 +1075,12 @@ html.ios-dark .act-import label.btn{background:#2a2417!important;color:#e8cf9e!i
 <script id="ios-v41js">
 (function(){function sub(){if(window.innerWidth>700)return;document.querySelectorAll('#fixedBody tr').forEach(function(tr){var name=tr.children[0],method=tr.children[2];if(!name||!method||name.querySelector('.m-method'))return;var d=document.createElement('div');d.className='m-method';d.textContent=method.textContent.trim();d.style.cssText='font-size:11px;color:#8a94a6;font-weight:500;margin-top:2px';name.appendChild(d)})}setTimeout(sub,900);setInterval(sub,2500)})();
 </script>
+
+<style id="ios-v42">
+html.ios-dark .m-card,html.ios-dark .c-card,html.ios-dark .kpi-card{background:#1a2436!important;color:#e8edf5!important;border-color:rgba(255,255,255,.12)!important}
+html.ios-dark .m-card *,html.ios-dark .c-card *{color:#e8edf5!important}
+html.ios-dark #txBody td:first-child,html.ios-dark #txBody td:first-child *{color:#c7d2e2!important}
+@media(max-width:700px){html.ios-dark #txBody td:first-child{color:#dbe5f3!important;font-weight:700}}
+</style>
 </body>
 </html>
