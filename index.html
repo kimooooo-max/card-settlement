@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-0918';window.__iosBuild=BUILD;
+(function(){var BUILD='20261224-0920';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1045,5 +1045,9 @@ html.ios-dark .act-import label.btn{background:#2a2417!important;color:#e8cf9e!i
 .act-import label.btn{border-radius:14px!important}
 .top-actions,.header-actions{overflow:visible!important}
 </style>
+
+<script id="ios-v39js">
+(function(){function round(){document.querySelectorAll('.act-import select,.act-import label').forEach(function(el){el.style.setProperty('border-radius','14px','important');el.style.setProperty('overflow','visible','important')})}setTimeout(round,500);setInterval(round,2000)})();
+</script>
 </body>
 </html>
