@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261224-1120';window.__iosBuild=BUILD;
+(function(){var BUILD='20261226-1725';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1082,5 +1082,81 @@ html.ios-dark .m-card *,html.ios-dark .c-card *{color:#e8edf5!important}
 html.ios-dark #txBody td:first-child,html.ios-dark #txBody td:first-child *{color:#c7d2e2!important}
 @media(max-width:700px){html.ios-dark #txBody td:first-child{color:#dbe5f3!important;font-weight:700}}
 </style>
+
+<style id="ios-v43">
+#fixedCheckSummary{margin:14px 0 4px;padding:16px;border-radius:18px;background:linear-gradient(135deg,#0b2a4a,#1b3a66);color:#fff}
+#fixedCheckSummary .fc-unpaid{font-size:13px;color:#c2a164;font-weight:700}
+#fixedCheckSummary .fc-amt{font-size:28px;font-weight:800;margin:2px 0 8px}
+#fixedCheckSummary .fc-bar{height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+#fixedCheckSummary .fc-bar i{display:block;height:100%;background:#e8cf9e;border-radius:99px}
+#fixedCheckSummary .fc-sub{display:flex;justify-content:space-between;font-size:13px;color:#dbe5f3;margin-top:8px}
+#fixedBody tr.fc-done td{opacity:.55}
+#fixedBody tr.fc-done td:first-child strong{text-decoration:line-through}
+.fc-check{width:30px;height:30px;border-radius:50%;border:2px solid #b9c4d4;background:transparent;color:transparent;font-size:16px;font-weight:800;cursor:pointer;flex:none}
+tr.fc-done .fc-check{background:#1f9d63;border-color:#1f9d63;color:#fff}
+html.ios-dark .fc-check{border-color:#46597a}
+</style>
+<script id="ios-v43js">
+(function(){
+function monthOf(d){return String(d||'').slice(0,7)}
+function curMonth(){var k=new Date(Date.now()+9*3600*1000);return k.getUTCFullYear()+'-'+String(k.getUTCMonth()+1).padStart(2,'0')}
+function store(){if(typeof state==='undefined')return null;if(!state.fixedChecklist)state.fixedChecklist={};return state.fixedChecklist}
+function mark(f,date,source,amount){var st=store();if(!st||!f||!date)return false;var m=monthOf(date);if(!st[m])st[m]={};if(st[m][f.id])return false;st[m][f.id]={date:date,source:source||'',amount:amount||f.amount};if(window.save)save();decorate();return true}
+window.__fcMark=mark;
+function isDone(f,m){var st=store();return !!(st&&st[m]&&st[m][f.id])}
+function decorate(){
+ var body=document.getElementById('fixedBody');if(!body||typeof state==='undefined'||!state.fixedExpenses)return;
+ var m=curMonth(),active=state.fixedExpenses.filter(function(x){return x.active!==false});
+ var sum=document.getElementById('fixedCheckSummary');
+ if(!sum){var wrap=body.closest('.table-wrap');if(!wrap)return;sum=document.createElement('div');sum.id='fixedCheckSummary';wrap.parentNode.insertBefore(sum,wrap)}
+ var total=active.reduce(function(a,x){return a+Number(x.amount||0)},0);
+ var doneItems=active.filter(function(x){return isDone(x,m)});
+ var doneAmt=doneItems.reduce(function(a,x){return a+Number(x.amount||0)},0);
+ sum.innerHTML='<div class="fc-unpaid">'+m.replace('-','년 ')+'월 · 이번 달 미결제 금액</div><div class="fc-amt">'+(window.won?won(total-doneAmt):(total-doneAmt).toLocaleString()+'원')+'</div><div class="fc-bar"><i style="width:'+(total?Math.round(doneAmt/total*100):0)+'%"></i></div><div class="fc-sub"><span>월 합계 '+(window.won?won(total):total)+'</span><span>결제 완료 '+(window.won?won(doneAmt):doneAmt)+' ('+doneItems.length+'/'+active.length+')</span></div>';
+ var rows=body.querySelectorAll('tr');
+ active.forEach(function(f,i){var tr=rows[i];if(!tr)return;var done=isDone(f,m);tr.classList.toggle('fc-done',done);
+  var cell=tr.children[0];if(!cell)return;
+  if(!cell.querySelector('.fc-check')){var b=document.createElement('button');b.type='button';b.className='fc-check';b.textContent='✓';b.title='결제 완료 체크';b.onclick=function(ev){ev.stopPropagation();var st=store();if(!st[m])st[m]={};if(st[m][f.id])delete st[m][f.id];else st[m][f.id]={date:new Date(Date.now()+9*3600*1000).toISOString().slice(0,10),source:'수동 체크',amount:f.amount};if(window.save)save();decorate()};
+   cell.style.display='flex';cell.style.alignItems='center';cell.style.gap='10px';cell.insertBefore(b,cell.firstChild)}
+ });
+}
+function scanTx(){if(typeof state==='undefined'||!state.transactions)return;var m=curMonth();state.transactions.forEach(function(t){if(monthOf(t.date)!==m)return;var f=(state.fixedExpenses||[]).find(function(x){return x.id===t.fixedExpenseId});if(f)mark(f,t.date,'카드 결제',Math.abs(Number(t.amount||0)))})}
+// 카드 고정지출 매칭 시 자동 체크
+function wrapMatch(){if(window.__fcWrapped||typeof fixedExpenseMatch!=='function')return;window.__fcWrapped=true;var orig=fixedExpenseMatch;
+ window.fixedExpenseMatch=function(x,card,amount){var f=orig(x,card,amount);
+  if(!f&&x&&x.smsType==='bank'){var memo=String(x.merchant||'');var list=(state.fixedExpenses||[]).filter(function(v){return v.active!==false});
+   f=list.find(function(v){var n=String(v.name||'');var key=/청약/.test(memo)?/청약/: /보험|현대해상/.test(memo)?/보험|현대해상/: /적금/.test(memo)?/적금/: /대출이자|이자/.test(memo)?/대출|이자/:null;return key&&key.test(n)&&Math.abs(Number(v.amount||0)-Math.abs(amount))<1})||null}
+  if(f&&x&&x.date)mark(f,x.date,x.smsType==='bank'?'은행 이체':'카드 결제',Math.abs(Number(amount||0)));
+  return f}}
+// 은행 알림 파서
+function wrapParse(){if(window.__fcParseWrapped||typeof parseCaptureText!=='function')return;window.__fcParseWrapped=true;var orig=parseCaptureText;
+ window.parseCaptureText=function(raw,card,receivedAt){var text=String(raw||'');
+  var m=text.match(/(출금|입금)\s*([\d,]+)원/);
+  if(m&&/잔액|오픈뱅킹|스마트폰출금|자동이체|KB카드출금|대출이자/.test(text)){
+   var dm=text.match(/(\d{1,2})\/(\d{1,2})\s+(\d{1,2}:\d{2})/);
+   var date=dm?inferSmsDate(Number(dm[1]),Number(dm[2]),receivedAt):inferSmsDate(new Date(receivedAt||Date.now()).getMonth()+1,new Date(receivedAt||Date.now()).getDate(),receivedAt);
+   var memo='은행 '+m[1];var mm=text.match(/\*\*\*\d+\s+(.+?)\s+(오픈뱅킹|스마트폰출금|자동이체|스마트폰입금|입금|출금)\s/);if(mm)memo=mm[1].trim();
+   var amt=Number(m[2].replace(/,/g,''));
+   return [{_captureRow:true,date:date,merchant:memo,amount:amt,billAmount:amt,card:'KB',cardLast4:'',approvedTime:dm?dm[3]:'',purpose:'고정지출',category:'기타',include:false,kind:'은행 '+m[1],smsType:'bank',bankType:m[1],installment:''}];
+  }
+  return orig(raw,card,receivedAt)}}
+// KB카드출금 선결제: 미체크 카드 고정지출 조합과 금액 일치 시 자동 체크
+function subset(items,target){var sols=[];var n=items.length;for(var mask=1;mask<(1<<n)&&sols.length<2;mask++){var s=0,pick=[];for(var i=0;i<n;i++)if(mask>>i&1){s+=Number(items[i].amount||0);pick.push(items[i]);if(s>target)break}if(s===target)sols.push(pick)}return sols}
+async function processBank(){if(typeof captureRows==='undefined'||!captureRows.length)return;
+ for(var idx=captureRows.length-1;idx>=0;idx--){var r=captureRows[idx];if(r.smsType!=='bank'||r._fcDone)continue;r._fcDone=true;
+  var handled=false;
+  if(/KB카드출금/.test(r.merchant)){var m=monthOf(r.date);var unpaid=(state.fixedExpenses||[]).filter(function(f){return f.active!==false&&/KB/.test(String(f.method||''))&&!isDone(f,m)});
+   var sols=subset(unpaid,Math.abs(Number(r.amount||0)));
+   if(sols.length===1){sols[0].forEach(function(f){mark(f,r.date,'선결제 출금',f.amount)});
+    state.prepayments=state.prepayments||[];state.prepayments.push({card:'KB',date:r.date,amount:-Math.abs(r.amount),billAmount:-Math.abs(r.amount),merchant:'KB카드출금 선결제 ('+sols[0].map(function(f){return f.name}).join(', ')+')',source:'은행 알림 자동'});
+    if(window.save)save();handled=true}
+  } else if(r.bankType==='출금'&&typeof fixedExpenseMatch==='function'&&fixedExpenseMatch(r,'KB',Number(r.amount||0))){handled=true}
+  if(handled){if(r._smsCandidateId&&typeof resolveSmsCandidates==='function')await resolveSmsCandidates([r._smsCandidateId],'dismissed');captureRows.splice(idx,1);if(typeof renderCapturePreview==='function')renderCapturePreview(captureRows);decorate()}
+ }
+}
+setInterval(function(){wrapMatch();wrapParse();scanTx();decorate();processBank()},2000);
+setTimeout(function(){wrapMatch();wrapParse();scanTx();decorate()},800);
+})();
+</script>
 </body>
 </html>
