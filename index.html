@@ -884,7 +884,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261229-1824';window.__iosBuild=BUILD;
+(function(){var BUILD='20261229-1842';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1288,6 +1288,19 @@ b.onclick=function(){b.textContent='확인 중…';sessionStorage.removeItem('io
 fetch(location.pathname+'?_chk='+Date.now(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(){location.replace(location.pathname+'?v='+Date.now());}).catch(function(){location.reload();});};
 document.body.appendChild(b);}
 setInterval(add,1500);add();})();
+</script>
+<script id="ios-v56js">
+(function(){function tick(){try{if(typeof state==='undefined'||!state||!state.transactions||!state.transactions.length)return;
+var h=(state.statementHistory||{})['KB|2027-01'];
+if(h&&Number(h.total)===865359)return;
+state.statementTotals=state.statementTotals||{};state.statementMeta=state.statementMeta||{};state.statementHistory=state.statementHistory||{};
+state.statementTotals.KB=865359;state.statementMeta.KB={source:'카드사 앱',asOf:'2026-12-29',month:'2027-01',net:true};
+state.statementTotals.IBK=34000;state.statementMeta.IBK={source:'교통비 환급 반영 추정',asOf:'2026-12-29',month:'2027-01',net:true};
+state.statementHistory['KB|2027-01']={source:'카드사 앱',asOf:'2026-12-29',month:'2027-01',net:true,total:865359};
+state.statementHistory['IBK|2027-01']={source:'교통비 환급 반영 추정',asOf:'2026-12-29',month:'2027-01',net:true,total:34000};
+if(typeof save==='function')save();if(typeof render==='function')render();
+}catch(e){}}
+setInterval(tick,2000);tick();})();
 </script>
 
 </body>
