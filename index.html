@@ -884,7 +884,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261229-1727';window.__iosBuild=BUILD;
+(function(){var BUILD='20261229-1755';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1206,47 +1206,6 @@ setTimeout(fix,1800)})();
 setTimeout(fix,2000);setInterval(fix,8000)})();
 </script>
 
-<style id="ios-v49">
-.allow-calc{margin-top:14px;border-top:1px solid var(--line,#e5e8ee);padding-top:12px}
-.allow-calc .ac-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.allow-calc label{font-size:12px;font-weight:600;opacity:.75;display:block;margin-bottom:5px}
-.allow-calc input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(27,58,102,.25);font-size:15px;font-weight:600;background:transparent;color:inherit}
-.allow-calc .ac-row{display:flex;justify-content:space-between;padding:5px 0;font-size:14px}
-.allow-calc .ac-total{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#081a33,#1b3a66);color:#fff}
-.allow-calc .ac-total b{color:#e8cf9e;font-size:20px}
-.allow-calc .ac-apply{margin-top:10px;width:100%}
-@media(max-width:560px){.allow-calc .ac-grid{grid-template-columns:1fr}}
-</style>
-<script id="ios-v49js">
-(function(){function won2(n){return Number(n||0).toLocaleString()+'원'}
-function fixedTotal(){return (state.fixedExpenses||[]).filter(function(f){return f.active!==false}).reduce(function(a,f){return a+Number(f.amount||0)},0)}
-window.__allowSave=function(){var i=document.getElementById('acIncome'),s=document.getElementById('acSaving');
- state.allowanceCfg={income:Number(String(i.value).replace(/[^0-9]/g,''))||0,saving:Number(String(s.value).replace(/[^0-9]/g,''))||0};
- if(typeof save==='function')save();draw()};
-window.__allowApply=function(){var c=state.allowanceCfg||{},avail=(c.income||0)-fixedTotal()-(c.saving||0);
- if(avail<=0){alert('가능액이 0 이하예요. 실수령액과 목표 저축을 확인해 주세요.');return}
- var now=new Date(Date.now()+9*3600*1000),y=now.getUTCFullYear(),m=now.getUTCMonth();
- var from=y+'-'+String(m+1).padStart(2,'0')+'-01',to=new Date(Date.UTC(y,m+1,0)).toISOString().slice(0,10);
- state.spendBudget={from:from,to:to,amount:avail};
- if(typeof save==='function')save();if(typeof render==='function')render();draw()};
-function draw(){var box=document.getElementById('budgetBody');if(!box||typeof state==='undefined')return;
- var old=box.querySelector('.allow-calc');if(old)old.remove();
- var c=state.allowanceCfg||{},ft=fixedTotal(),avail=(c.income||0)-ft-(c.saving||0);
- var d=document.createElement('div');d.className='allow-calc';
- d.innerHTML='<div style="font-weight:700;margin-bottom:8px">순수 용돈 계산</div>'
- +'<div class="ac-grid"><div><label>월 실수령액</label><input id="acIncome" inputmode="numeric" placeholder="예: 2800000" value="'+(c.income||'')+'" onchange="__allowSave()"></div>'
- +'<div><label>목표 저축 (고정지출 외)</label><input id="acSaving" inputmode="numeric" placeholder="예: 300000" value="'+(c.saving||'')+'" onchange="__allowSave()"></div></div>'
- +'<div class="ac-row"><span>실수령액</span><span>'+won2(c.income)+'</span></div>'
- +'<div class="ac-row"><span>고정지출 합계</span><span>− '+won2(ft)+'</span></div>'
- +'<div class="ac-row"><span>목표 저축</span><span>− '+won2(c.saving)+'</span></div>'
- +'<div class="ac-total"><span>순수 용돈 가능액</span><b>'+won2(avail)+'</b></div>'
- +'<button class="btn primary ac-apply" type="button" onclick="__allowApply()">이 금액으로 이번 달 한도 설정</button>'
- +'<div class="sub" style="margin-top:6px">생활비는 배우자에게 돌려받아 제외했고, 청약·적금·보험·대출이자는 고정지출에 포함돼 있어요.</div>';
- box.appendChild(d)}
-var orig=null;function wrap(){if(orig||typeof renderBudget!=='function')return;orig=renderBudget;
- window.renderBudget=function(){orig();draw()};draw()}
-setTimeout(wrap,900);setInterval(wrap,3000)})();
-</script>
 
 <script id="ios-v50js">
 (function(){async function fix(){if(typeof captureRows==='undefined'||typeof state==='undefined')return;
@@ -1265,5 +1224,6 @@ setTimeout(wrap,900);setInterval(wrap,3000)})();
   }}}
 setInterval(fix,2000);setTimeout(fix,1000)})();
 </script>
+
 </body>
 </html>
