@@ -884,7 +884,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261229-1755';window.__iosBuild=BUILD;
+(function(){var BUILD='20261229-1800';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1223,6 +1223,23 @@ setTimeout(fix,2000);setInterval(fix,8000)})();
    if(typeof render==='function')render();
   }}}
 setInterval(fix,2000);setTimeout(fix,1000)})();
+</script>
+<script id="ios-v51js">
+(function(){function tick(){try{if(typeof state==='undefined'||!state||!state.transactions)return;
+var now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Seoul'}));
+var y=now.getFullYear(),m=now.getMonth()+1,pad=function(n){return String(n).padStart(2,'0')};
+var from,to,amount,note,key;
+if(now<=new Date(2027,0,31)){from='2026-12-29';to='2027-01-31';amount=255100;key='2027-01';note='자동 한도: 1월 용돈 255,100원 (12/29 기준 계산, 이후 개인 소비 자동 차감)';}
+else{from=y+'-'+pad(m)+'-01';to=y+'-'+pad(m)+'-'+pad(new Date(y,m,0).getDate());key=y+'-'+pad(m);
+var inst=(typeof instSchedule==='function')?(instSchedule()[key]||0):0;
+amount=Math.max(0,Math.floor((256000-inst)/100)*100);
+note='자동 한도: 용돈 256,000원 − '+m+'월 할부 '+inst.toLocaleString()+'원';}
+var b=state.spendBudget||{};
+if(b.autoMonth!==key||b.from!==from||b.to!==to||Number(b.amount)!==amount){
+state.spendBudget={amount:amount,from:from,to:to,note:note,autoMonth:key};
+if(typeof save==='function')save();if(typeof render==='function')render();}
+}catch(e){}}
+setInterval(tick,2000);tick();})();
 </script>
 
 </body>
