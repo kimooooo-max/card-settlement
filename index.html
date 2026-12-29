@@ -331,7 +331,7 @@ async function loadSmsCandidates(quiet){
     row._smsCandidateId=c.id;row._autoCollected=true;row._receivedAt=c.received_at;row.memo='자동 수집 문자';
     return row;
   });
-  const fixedAuto=auto.filter(r=>r.smsType!=='cancel'&&((typeof fixedExpenseMatch==='function'&&fixedExpenseMatch(r,r.card,Number(r.amount||0)))||/youtube|유튜브/i.test(String(r.merchant||''))));
+  const fixedAuto=auto.filter(r=>r.smsType!=='cancel'&&((typeof fixedExpenseMatch==='function'&&fixedExpenseMatch(r,r.card,Number(r.amount||0)))||/youtube|유튜브|google\*you/i.test(String(r.merchant||''))));
   if(fixedAuto.length)await resolveSmsCandidates(fixedAuto.map(r=>r._smsCandidateId),'dismissed');
   const visibleAuto=auto.filter(r=>!fixedAuto.includes(r));
   captureRows=[...visibleAuto,...captureRows.filter(x=>!x._smsCandidateId)];
@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261229-0919';window.__iosBuild=BUILD;
+(function(){var BUILD='20261229-0929';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
