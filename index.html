@@ -884,7 +884,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261229-1714';window.__iosBuild=BUILD;
+(function(){var BUILD='20261229-1722';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1246,6 +1246,24 @@ function draw(){var box=document.getElementById('budgetBody');if(!box||typeof st
 var orig=null;function wrap(){if(orig||typeof renderBudget!=='function')return;orig=renderBudget;
  window.renderBudget=function(){orig();draw()};draw()}
 setTimeout(wrap,900);setInterval(wrap,3000)})();
+</script>
+
+<script id="ios-v50js">
+(function(){async function fix(){if(typeof captureRows==='undefined'||typeof state==='undefined')return;
+ for(var i=captureRows.length-1;i>=0;i--){var r=captureRows[i];
+  if(r.smsType==='bank'&&/기업비씨|기업BC/.test(String(r.merchant||''))){
+   var f=(state.fixedExpenses||[]).find(function(v){return v.active!==false&&/통신/.test(String(v.name||''))});
+   if(f&&window.__fcMark)window.__fcMark(f,r.date,'통신비 선결제',Math.abs(Number(r.amount||0)));
+   state.prepayments=state.prepayments||[];
+   if(!state.prepayments.some(function(p){return p.date===r.date&&p.merchant==='기업비씨 통신비 선결제'&&Math.abs(p.amount)===Math.abs(r.amount)}))
+    state.prepayments.push({card:'IBK',date:r.date,amount:-Math.abs(r.amount),billAmount:-Math.abs(r.amount),merchant:'기업비씨 통신비 선결제',source:'은행 알림 자동'});
+   if(typeof save==='function')save();
+   if(r._smsCandidateId&&typeof resolveSmsCandidates==='function')await resolveSmsCandidates([r._smsCandidateId],'dismissed');
+   captureRows.splice(i,1);
+   if(typeof renderCapturePreview==='function')renderCapturePreview(captureRows);
+   if(typeof render==='function')render();
+  }}}
+setInterval(fix,2000);setTimeout(fix,1000)})();
 </script>
 </body>
 </html>
