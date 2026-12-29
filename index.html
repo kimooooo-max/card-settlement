@@ -884,7 +884,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261229-1800';window.__iosBuild=BUILD;
+(function(){var BUILD='20261229-1806';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1240,6 +1240,21 @@ state.spendBudget={amount:amount,from:from,to:to,note:note,autoMonth:key};
 if(typeof save==='function')save();if(typeof render==='function')render();}
 }catch(e){}}
 setInterval(tick,2000);tick();})();
+</script>
+<script id="ios-v52js">
+(function(){function tick(){try{
+var titles=document.querySelectorAll('.panel-title');
+for(var i=0;i<titles.length;i++){if(titles[i].textContent.trim()==='거래 추가'){
+var panel=titles[i].closest('section,div');while(panel&&!panel.classList.contains('panel'))panel=panel.parentElement;
+if(!panel)panel=titles[i].parentElement;
+if(panel&&!panel.dataset.iosHidden){panel.dataset.iosHidden='1';panel.style.display='none';
+var btn=document.createElement('button');btn.type='button';btn.textContent='거래 추가 열기';
+btn.style.cssText='width:100%;padding:12px;border-radius:14px;border:1px solid var(--ios-border,#d8dee9);background:transparent;color:inherit;font-weight:600;margin:8px 0';
+btn.onclick=function(){var open=panel.style.display!=='none';panel.style.display=open?'none':'';btn.textContent=open?'거래 추가 열기':'거래 추가 닫기';};
+panel.parentNode.insertBefore(btn,panel);}
+break;}}
+}catch(e){}}
+setInterval(tick,1500);tick();})();
 </script>
 
 </body>
