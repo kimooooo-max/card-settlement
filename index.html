@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261229-0916';window.__iosBuild=BUILD;
+(function(){var BUILD='20261229-0919';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1169,5 +1169,17 @@ setTimeout(function(){wrapMatch();wrapParse();scanTx();decorate()},800);
 @media(min-width:561px) and (max-width:899px){.rule-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
 @media(max-width:560px){.rule-form{grid-template-columns:minmax(0,1fr)!important}}
 </style>
+
+<script id="ios-v45js">
+(function(){var seen={};
+function scan(){if(typeof state==='undefined'||!state.transactions||typeof fixedExpenseMatch!=='function')return;
+ var now=new Date(Date.now()+9*3600*1000),m=now.getUTCFullYear()+'-'+String(now.getUTCMonth()+1).padStart(2,'0');
+ state.transactions.forEach(function(t){if(String(t.date||'').slice(0,7)!==m||seen[t.id])return;seen[t.id]=1;
+  try{fixedExpenseMatch(t,t.card,Math.abs(Number(t.amount||0)))}catch(e){}});
+ (state.prepayments||[]).forEach(function(p){if(String(p.date||'').slice(0,7)!==m)return;
+  (state.fixedExpenses||[]).forEach(function(f){if(f.active!==false&&p.merchant&&p.merchant.indexOf(f.name)>=0&&window.__fcMark)window.__fcMark(f,p.date,'선결제 내역',f.amount)})});
+}
+setTimeout(scan,1200);setInterval(scan,5000)})();
+</script>
 </body>
 </html>
