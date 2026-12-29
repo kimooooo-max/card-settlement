@@ -884,7 +884,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261229-1142';window.__iosBuild=BUILD;
+(function(){var BUILD='20261229-1144';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1188,6 +1188,15 @@ setTimeout(scan,1200);setInterval(scan,5000)})();
  state.transactions.forEach(function(t){if(t.purpose==='생활비'&&!t.include&&String(t.memo||'').indexOf('자동 수집')>=0){t.include=true;if(typeof assignedSettlementMonth==='function')t.settlementMonth=assignedSettlementMonth(t.date);n++}});
  if(n&&typeof save==='function'){save();if(typeof render==='function')render()}}
 setTimeout(fix,1500)})();
+</script>
+
+<script id="ios-v47js">
+(function(){var done=false;function fix(){if(done||typeof state==='undefined'||!state.transactions)return;done=true;var n=0;
+ state.transactions.forEach(function(t){
+  if(String(t.merchant||'').indexOf('쿠팡이츠')>=0&&t.date>='2026-12-01'){if(t.purpose!=='생활비'){t.purpose='생활비';n++}}
+  if(t.purpose==='생활비'&&!t.include&&t.date>=state.from&&t.date<=state.to){t.include=true;t.settlementMonth=String(state.from).slice(0,7);n++}});
+ if(n&&typeof save==='function'){save();if(typeof render==='function')render()}}
+setTimeout(fix,1800)})();
 </script>
 </body>
 </html>
