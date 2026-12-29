@@ -883,7 +883,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261226-1725';window.__iosBuild=BUILD;
+(function(){var BUILD='20261229-0916';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1158,5 +1158,16 @@ setInterval(function(){wrapMatch();wrapParse();scanTx();decorate();processBank()
 setTimeout(function(){wrapMatch();wrapParse();scanTx();decorate()},800);
 })();
 </script>
+
+<style id="ios-v44">
+#fixedDetails td:first-child{max-width:none!important;overflow:visible!important;text-overflow:clip!important;white-space:normal!important;display:table-cell!important}
+#fixedBody td:first-child .fc-check{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-right:8px}
+#fixedBody td:first-child strong{vertical-align:middle}
+.rule-form .field{min-width:0!important}
+.rule-form .field input,.rule-form .field select{width:100%!important;min-width:0!important;box-sizing:border-box}
+@media(min-width:900px){.rule-form{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto minmax(0,1fr)!important}}
+@media(min-width:561px) and (max-width:899px){.rule-form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}}
+@media(max-width:560px){.rule-form{grid-template-columns:minmax(0,1fr)!important}}
+</style>
 </body>
 </html>
