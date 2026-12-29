@@ -884,7 +884,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20261229-1822';window.__iosBuild=BUILD;
+(function(){var BUILD='20261229-1824';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1279,6 +1279,15 @@ localStorage.setItem('stmtFix202701b','1');
 if(typeof save==='function')save();if(typeof render==='function')render();
 }catch(e){}}
 setInterval(tick,2000);tick();})();
+</script>
+<script id="ios-v55js">
+(function(){function add(){if(document.getElementById('iosRefreshBtn'))return;
+var b=document.createElement('button');b.id='iosRefreshBtn';b.type='button';b.textContent='새로고침';
+b.style.cssText='position:fixed;left:14px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:150;padding:9px 14px;border-radius:999px;border:1px solid rgba(20,40,80,.25);background:rgba(255,255,255,.92);color:#14305c;font-weight:700;font-size:13px;box-shadow:0 4px 14px rgba(10,25,60,.15)';
+b.onclick=function(){b.textContent='확인 중…';sessionStorage.removeItem('iosReloaded');
+fetch(location.pathname+'?_chk='+Date.now(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(){location.replace(location.pathname+'?v='+Date.now());}).catch(function(){location.reload();});};
+document.body.appendChild(b);}
+setInterval(add,1500);add();})();
 </script>
 
 </body>
