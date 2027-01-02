@@ -884,7 +884,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20270102-1324';window.__iosBuild=BUILD;
+(function(){var BUILD='20270102-1824';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1304,6 +1304,24 @@ setInterval(tick,2000);tick();})();
 </script>
 <style id="ios-v57">#capturePreview{max-height:none!important;overflow:visible!important}</style>
 <style id="ios-v58">#nextWindowBox{color:#1b2a44!important}#nextWindowBox *{color:inherit}#nextWindowBox .pill.in{color:#137a3f!important}#nextWindowBox .pill.out{color:#667085!important}#nextWindowBox .mini-btn{color:#137a3f!important}</style>
+<script id="ios-v59js">
+(function(){async function fix(){if(typeof captureRows==='undefined'||typeof state==='undefined'||!state.fixedExpenses)return;
+ for(var i=captureRows.length-1;i>=0;i--){var r=captureRows[i],amt=Math.abs(Number(r.amount||0)),mer=String(r.merchant||'');
+  var isIn=/입금/.test(mer),isOut=/출금/.test(mer);if(!isIn&&!isOut)continue;
+  var handled=false;
+  if(amt===500000&&isIn){handled=true}
+  else if(amt===500000&&isOut){var f=(state.fixedExpenses||[]).find(function(v){return /청년미래적금|미래적금/.test(String(v.name||''))});
+   if(f&&window.__fcMark)window.__fcMark(f,r.date,'은행 이체 자동',amt);handled=true}
+  else if(amt===1990&&isOut){var g=(state.fixedExpenses||[]).find(function(v){return /배민/.test(String(v.name||''))});
+   if(g&&window.__fcMark){var d=new Date(r.date+'T00:00:00');d.setMonth(d.getMonth()-1);
+    window.__fcMark(g,d.toISOString().slice(0,10),'선결제 자동',amt)}handled=true}
+  if(handled){if(r._smsCandidateId&&typeof resolveSmsCandidates==='function')await resolveSmsCandidates([r._smsCandidateId],'dismissed');
+   captureRows.splice(i,1);
+   if(typeof renderCapturePreview==='function')renderCapturePreview(captureRows);
+   if(typeof render==='function')render();}
+ }}
+setInterval(fix,2000);setTimeout(fix,1000)})();
+</script>
 
 </body>
 </html>
