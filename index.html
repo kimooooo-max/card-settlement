@@ -884,7 +884,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20270102-0944';window.__iosBuild=BUILD;
+(function(){var BUILD='20270102-1324';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1303,6 +1303,7 @@ if(typeof save==='function')save();if(typeof render==='function')render();
 setInterval(tick,2000);tick();})();
 </script>
 <style id="ios-v57">#capturePreview{max-height:none!important;overflow:visible!important}</style>
+<style id="ios-v58">#nextWindowBox{color:#1b2a44!important}#nextWindowBox *{color:inherit}#nextWindowBox .pill.in{color:#137a3f!important}#nextWindowBox .pill.out{color:#667085!important}#nextWindowBox .mini-btn{color:#137a3f!important}</style>
 
 </body>
 </html>
