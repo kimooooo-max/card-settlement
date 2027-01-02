@@ -884,7 +884,7 @@ html:not(.ios-dark) .panel-title{color:#14273f!important}
 html:not(.ios-dark) label{color:rgba(20,39,63,.78)}
 </style>
 <script id="ios-v21">
-(function(){var BUILD='20270102-1824';window.__iosBuild=BUILD;
+(function(){var BUILD='20270102-1828';window.__iosBuild=BUILD;
 function check(){if(sessionStorage.getItem('iosReloaded')===BUILD)return;
 fetch(location.pathname+'?_chk='+Date.now()+'-'+Math.random(),{cache:'reload',headers:{'Cache-Control':'no-cache'}}).then(function(r){return r.text()}).then(function(t){
 var m=t.match(/__iosBuild='([^']+)'/)||t.match(/BUILD='([^']+)'/);
@@ -1100,7 +1100,7 @@ html.ios-dark .fc-check{border-color:#46597a}
 <script id="ios-v43js">
 (function(){
 function monthOf(d){return String(d||'').slice(0,7)}
-function curMonth(){var k=new Date(Date.now()+9*3600*1000);return k.getUTCFullYear()+'-'+String(k.getUTCMonth()+1).padStart(2,'0')}
+function curMonth(){var k=new Date(Date.now()+9*3600*1000);k.setMonth(k.getMonth()+(window.__fcOff||0));return k.getUTCFullYear()+'-'+String(k.getUTCMonth()+1).padStart(2,'0')}
 function store(){if(typeof state==='undefined')return null;if(!state.fixedChecklist)state.fixedChecklist={};return state.fixedChecklist}
 function mark(f,date,source,amount){var st=store();if(!st||!f||!date)return false;var m=monthOf(date);if(!st[m])st[m]={};if(st[m][f.id])return false;st[m][f.id]={date:date,source:source||'',amount:amount||f.amount};if(window.save)save();decorate();return true}
 window.__fcMark=mark;
@@ -1113,7 +1113,8 @@ function decorate(){
  var total=active.reduce(function(a,x){return a+Number(x.amount||0)},0);
  var doneItems=active.filter(function(x){return isDone(x,m)});
  var doneAmt=doneItems.reduce(function(a,x){return a+Number(x.amount||0)},0);
- sum.innerHTML='<div class="fc-unpaid">'+m.replace('-','년 ')+'월 · 이번 달 미결제 금액</div><div class="fc-amt">'+(window.won?won(total-doneAmt):(total-doneAmt).toLocaleString()+'원')+'</div><div class="fc-bar"><i style="width:'+(total?Math.round(doneAmt/total*100):0)+'%"></i></div><div class="fc-sub"><span>월 합계 '+(window.won?won(total):total)+'</span><span>결제 완료 '+(window.won?won(doneAmt):doneAmt)+' ('+doneItems.length+'/'+active.length+')</span></div>';
+ sum.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center"><button type="button" id="fcPrev" style="border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700">‹ 이전달</button><button type="button" id="fcNext" style="border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700">다음달 ›</button></div><div class="fc-unpaid">'+m.replace('-','년 ')+'월 · 이번 달 미결제 금액</div><div class="fc-amt">'+(window.won?won(total-doneAmt):(total-doneAmt).toLocaleString()+'원')+'</div><div class="fc-bar"><i style="width:'+(total?Math.round(doneAmt/total*100):0)+'%"></i></div><div class="fc-sub"><span>월 합계 '+(window.won?won(total):total)+'</span><span>결제 완료 '+(window.won?won(doneAmt):doneAmt)+' ('+doneItems.length+'/'+active.length+')</span></div>';
+ var pv=document.getElementById('fcPrev'),nx=document.getElementById('fcNext');if(pv)pv.onclick=function(){window.__fcOff=(window.__fcOff||0)-1;decorate()};if(nx)nx.onclick=function(){window.__fcOff=Math.min(0,(window.__fcOff||0)+1);decorate()};
  var rows=body.querySelectorAll('tr');
  active.forEach(function(f,i){var tr=rows[i];if(!tr)return;var done=isDone(f,m);tr.classList.toggle('fc-done',done);
   var cell=tr.children[0];if(!cell)return;
